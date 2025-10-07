@@ -1,0 +1,208 @@
+/* Reset & base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  height: 100%;
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 30px 20px;
+}
+
+/* Container */
+.container {
+  width: 95%;
+  max-width: 950px;
+  padding: 30px;
+  background: linear-gradient(145deg, #ffffff, #e0f7fa);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* Heading */
+h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #ff4081;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Status bar */
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+.reset {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #ff6f00;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.reset:hover {
+  background: #e65100;
+  transform: scale(1.05);
+}
+
+/* Board */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Player card */
+.player {
+  padding: 20px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #c8e6c9);
+  border: 2px solid #b2dfdb;
+  width: 100%;
+  max-width: 600px;
+  transition: 0.3s all;
+  position: relative;
+}
+.player.active {
+  box-shadow: 0 0 20px 4px rgba(255,64,129,0.5);
+  border-color: #ff4081;
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px 2px rgba(255,64,129,0.4); }
+  100% { box-shadow: 0 0 20px 6px rgba(255,64,129,0.6); }
+}
+
+/* Player title */
+.player h3 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: #00796b;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Hands layout */
+.hands-row {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* Each hand card */
+.hand {
+  background: linear-gradient(145deg, #ffecb3, #ffe082);
+  border-radius: 15px;
+  padding: 18px;
+  width: 210px;
+  text-align: center;
+  border: 2px solid #ffb74d;
+  transition: 0.3s all;
+  cursor: pointer;
+}
+.hand:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(255, 183, 77, 0.5);
+}
+
+/* Hand value */
+.hand-value {
+  font-size: 44px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #ff6f00;
+}
+
+/* Hand label */
+.hand-index {
+  color: #555;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Buttons inside hand */
+.controls button {
+  margin: 6px 5px 0 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #00bfa5;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.controls button:hover:not(:disabled) {
+  background: #00796b;
+  transform: scale(1.05);
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Split section */
+.split-section {
+  margin-top: 20px;
+  text-align: center;
+}
+.split-section h4 {
+  margin-bottom: 12px;
+  color: #ff4081;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+.splits {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.split-btn {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #d500f9;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.split-btn:hover {
+  background: #aa00ff;
+  transform: scale(1.05);
+}
+
+/* Notes / instructions */
+.notes {
+  margin-top: 22px;
+  font-size: 15px;
+  color: #555;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+  .hands-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hand {
+    width: 160px;
+  }
+}
